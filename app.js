@@ -94,7 +94,18 @@ passport.deserializeUser(User.deserializeUser());
 app.use((req, res, next) => {
   res.locals.success = req.flash("success");
   res.locals.error = req.flash("error");
-  res.locals.currUser = req.user
+  res.locals.currUser = req.user;
+  res.locals.formatImg = (img, width = null) => {
+        const fallback = "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1200";
+        let url = typeof img === "string" ? img : img?.url;
+        if (!url) return fallback;
+
+        if (url.includes("res.cloudinary.com") && url.includes("/upload/") && !url.includes("f_auto")) {
+            const transform = width ? `f_auto,q_auto,w_${width}` : "f_auto,q_auto";
+            url = url.replace("/upload/", `/upload/${transform}/`);
+        }
+        return url;
+    };
   next();
 })
 
