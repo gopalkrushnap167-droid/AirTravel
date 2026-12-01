@@ -105,7 +105,7 @@ router.post(
     if (req.file) {
       newListing.image = {
         filename: req.file.filename,
-        url: req.file.path,
+        url: req.file.path.replace(/\.(heic|heif)$/i, ".jpg"),
       };
     }
 
@@ -202,7 +202,7 @@ router.put(
     if (req.file) {
       updatedListing.image = {
         filename: req.file.filename,
-        url: req.file.path,
+        url: req.file.path.replace(/\.(heic|heif)$/i, ".jpg"),
       };
       await updatedListing.save();
     }
