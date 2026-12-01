@@ -11,7 +11,7 @@ const storage = new CloudinaryStorage({
   cloudinary: cloudinary,
   params: {
     folder: 'airtravel_dev',
-    allowerdFormat: [ "png", "jpg", "jpeg"]
+    allowerdFormat: [ "png", "jpg", "jpeg","heic","heif"]
   },
 });
 
