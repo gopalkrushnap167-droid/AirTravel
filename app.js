@@ -100,10 +100,16 @@ app.use((req, res, next) => {
         let url = typeof img === "string" ? img : img?.url;
         if (!url) return fallback;
 
-        if (url.includes("res.cloudinary.com") && url.includes("/upload/") && !url.includes("f_auto")) {
-            const transform = width ? `f_auto,q_auto,w_${width}` : "f_auto,q_auto";
+        if (url.includes("res.cloudinary.com") && url.includes("/upload/")) {
+        // 1. Change .heic / .heif at the end to .jpg so all browsers can display it
+        url = url.replace(/\.(heic|heif)$/i, ".jpg");
+
+        // 2. Compress and resize (use slashes between Cloudinary flags)
+        if (!url.includes("/q_auto/")) {
+            const transform = width ? `w_${width}/q_auto/f_auto` : "q_auto/f_auto";
             url = url.replace("/upload/", `/upload/${transform}/`);
         }
+    }
         return url;
     };
   next();
