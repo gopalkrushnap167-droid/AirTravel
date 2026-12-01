@@ -8,10 +8,16 @@ cloudinary.config({
 })
 
 const storage = new CloudinaryStorage({
-  cloudinary: cloudinary,
+  cloudinary,
   params: {
-    folder: 'airtravel_dev',
-    allowerdFormat: [ "png", "jpg", "jpeg","heic","heif"]
+    folder: "airtravel_dev",
+    allowed_formats: ["png", "jpg", "jpeg", "heic", "heif"],
+    format: async (req, file) => {
+      if (file.mimetype === "image/heic" || file.mimetype === "image/heif") {
+        return "jpg";
+      }
+      return undefined; // keeps original format (png/jpg)
+    },
   },
 });
 
