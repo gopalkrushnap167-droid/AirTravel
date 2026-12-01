@@ -8,17 +8,23 @@ cloudinary.config({
 })
 
 const storage = new CloudinaryStorage({
-  cloudinary,
-  params: {
-    folder: "airtravel_dev",
-    allowed_formats: ["png", "jpg", "jpeg", "heic", "heif"],
-    format: async (req, file) => {
-      if (file.mimetype === "image/heic" || file.mimetype === "image/heif") {
-        return "jpg";
-      }
-      return undefined; // keeps original format (png/jpg)
+    cloudinary,
+    params: {
+        folder: "airtravel_dev",
+        allowed_formats: ["png", "jpg", "jpeg", "heic", "heif"],
+        format: async (req, file) => {
+            const fileName = file.originalname.toLowerCase();
+            if (
+                file.mimetype === "image/heic" ||
+                file.mimetype === "image/heif" ||
+                fileName.endsWith(".heic") ||
+                fileName.endsWith(".heif")
+            ) {
+                return "jpg";
+            }
+            return undefined;
+        },
     },
-  },
 });
 
 module.exports = {cloudinary,storage,}

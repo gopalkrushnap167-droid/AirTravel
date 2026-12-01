@@ -63,7 +63,7 @@
             <% if (currUser && currUser._id.equals(listing.owner._id)) { %>
                 <div class="show-actions">
                     <a href="/listings/<%= listing._id %>/edit" class="btn-solid show-edit-btn">Edit Listing</a>
-                    <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE" class="delete-form">
+                    <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE" class="delete-form" data-trace-loader="Deleting Listing...">
                         <button type="submit" class="show-delete-btn">Delete Listing</button>
                     </form>
                 </div>
@@ -82,7 +82,7 @@
     <% if (currUser) { %>
         <section class="glass-panel show-section-card show-review-form-card">
             <h3>Leave a Review</h3>
-            <form method="POST" action="/listings/<%= listing._id %>/reviews" class="listing-form needs-validation" novalidate>
+            <form method="POST" action="/listings/<%= listing._id %>/reviews" class="listing-form needs-validation" novalidate data-trace-loader="Submittng Review...">
                 <div class="form-group">
                     <label class="review-rating-label">Rating</label>
                     <fieldset class="starability-slot">
@@ -158,7 +158,7 @@
 
                         <% if (currUser && currUser._id.equals(review.author._id)) { %>
                             <form method="POST" action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"
-                                class="review-delete-form">
+                                class="review-delete-form" data-trace-loader="Deleting review...">
                                 <button type="submit" class="show-delete-btn review-delete-btn">Delete</button>
                             </form>
                         <% } %>
@@ -183,7 +183,6 @@
 
 <%- include("../includes/footer.ejs") %>
 
-<script src="/js/neweditdrop.js"></script>
 
 <%- include("../includes/electric_trace_loader.ejs") %>
 
