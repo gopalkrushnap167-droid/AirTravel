@@ -1,0 +1,455 @@
+/* =========================================================
+   LISTING FORM PAGES — NEW & EDIT (public/css/new.css)
+   ========================================================= */
+
+.form-page-container,
+.form-page-container *,
+.form-page-container *::before,
+.form-page-container *::after {
+    box-sizing: border-box;
+}
+
+/* --- Form Page Layout --- */
+.form-page-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 80px - 100px);
+    padding: 2.5rem 1.25rem;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+/* --- Glass Form Card --- */
+.glass-form-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow), inset 0 1px 1px var(--glass-highlight);
+    border-radius: 20px;
+    padding: 2.25rem;
+    width: 100%;
+    max-width: 600px;
+    min-width: 0;
+    overflow: hidden;
+    transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+html[data-theme="dark"] .glass-form-card {
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(0, 229, 255, 0.08),
+        inset 0 1px 1px var(--glass-highlight);
+}
+
+.form-title {
+    color: var(--text-primary);
+    font-size: clamp(1.45rem, 2.5vw, 1.8rem);
+    font-weight: 600;
+    margin: 0 0 1.75rem 0;
+    text-align: center;
+    letter-spacing: -0.02em;
+}
+
+/* --- Form Structure & Inputs --- */
+.listing-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    width: 100%;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    width: 100%;
+    min-width: 0;
+}
+
+.form-group label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.optional-tag {
+    color: var(--text-secondary);
+    opacity: 0.75;
+    font-size: 0.8rem;
+    font-weight: 400;
+}
+
+.listing-form input,
+.listing-form textarea,
+.listing-form select {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0.82rem 1.1rem;
+    border-radius: 10px;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    outline: none;
+}
+
+.listing-form textarea {
+    resize: vertical;
+    min-height: 105px;
+    line-height: 1.5;
+}
+
+.listing-form input::placeholder,
+.listing-form textarea::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.6;
+}
+
+/* Custom Select Dropdown Styling */
+.listing-form select.form-select {
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    padding-right: 2.6rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.95rem center;
+    background-size: 16px;
+}
+
+html[data-theme="dark"] .listing-form select.form-select option {
+    background-color: #0d1322;
+    color: var(--text-primary);
+}
+
+html[data-theme="light"] .listing-form select.form-select option {
+    background-color: #ffffff;
+    color: var(--text-primary);
+}
+
+/* File Input Styling */
+.listing-form input[type="file"].file-upload-input {
+    padding: 0.55rem 0.75rem;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.listing-form input[type="file"].file-upload-input::file-selector-button {
+    margin-right: 0.85rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    background: var(--aqua-subtle);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.listing-form input[type="file"].file-upload-input::file-selector-button:hover {
+    border-color: var(--aqua-main);
+    color: var(--aqua-main);
+}
+
+/* Hover & Focus States */
+.listing-form input:hover:not(:focus):not([type="file"]),
+.listing-form textarea:hover:not(:focus),
+.listing-form select:hover:not(:focus) {
+    border-color: rgba(0, 229, 255, 0.35);
+}
+
+.listing-form input:focus,
+.listing-form textarea:focus,
+.listing-form select:focus {
+    border-color: var(--aqua-main);
+    background: var(--aqua-subtle);
+    box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15);
+}
+
+html[data-theme="dark"] .listing-form select.form-select:focus {
+    background-color: #10182b;
+}
+
+/* --- Current Listing Image Preview (Edit Page) --- */
+.edit-img-preview-box {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    background: var(--input-bg);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.edit-img-preview-box:hover {
+    border-color: var(--aqua-main);
+    box-shadow: 0 10px 24px rgba(0, 229, 255, 0.14);
+}
+
+.edit-preview-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.edit-img-preview-box:hover .edit-preview-img {
+    transform: scale(1.04);
+}
+
+/* --- Price & Country Row --- */
+.form-row {
+    display: flex;
+    gap: 1.25rem;
+    width: 100%;
+}
+
+.form-row > .form-group {
+    flex: 1 1 0;
+}
+
+.input-with-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.input-icon {
+    position: absolute;
+    left: 1.05rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.input-with-icon input {
+    padding-left: 2.35rem;
+}
+
+/* --- Submit Button --- */
+.submit-btn {
+    width: 100%;
+    padding: 0.95rem 1.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 10px;
+    margin-top: 0.65rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.submit-btn:hover {
+    transform: translateY(-1px);
+}
+
+.submit-btn:active {
+    transform: translateY(1px) scale(0.99);
+}
+
+/* --- Responsive: Tablet & Mobile --- */
+@media (max-width: 768px) {
+    .form-page-container {
+        padding: 1.5rem 0.9rem;
+        min-height: auto;
+    }
+
+    .glass-form-card {
+        padding: 1.35rem;
+        border-radius: 16px;
+    }
+
+    .form-title {
+        margin-bottom: 1.35rem;
+    }
+
+    .listing-form {
+        gap: 1rem;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .edit-img-preview-box {
+        height: 190px;
+    }
+}
+
+/* --- Responsive: Small Phones --- */
+@media (max-width: 420px) {
+    .form-page-container {
+        padding: 1rem 0.65rem;
+    }
+
+    .glass-form-card {
+        padding: 1.1rem;
+        border-radius: 14px;
+    }
+
+    .listing-form input,
+    .listing-form textarea,
+    .listing-form select {
+        padding: 0.72rem 0.9rem;
+        font-size: 0.92rem;
+    }
+
+    .input-with-icon input {
+        padding-left: 2.15rem;
+    }
+
+    .edit-img-preview-box {
+        height: 160px;
+        border-radius: 12px;
+    }
+
+    .listing-form input[type="file"].file-upload-input::file-selector-button {
+        padding: 0.4rem 0.7rem;
+        font-size: 0.8rem;
+        margin-right: 0.6rem;
+    }
+}
+
+/* --- Custom Animated Dropdown --- */
+.sr-native-select {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    width: 1px;
+    height: 1px;
+}
+
+.custom-select-wrapper {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.custom-select-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.82rem 1.1rem;
+    border-radius: 10px;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.custom-select-trigger:hover {
+    border-color: rgba(0, 229, 255, 0.38);
+}
+
+.custom-select-trigger:focus-visible,
+.custom-select-wrapper.is-open .custom-select-trigger {
+    outline: none;
+    border-color: var(--aqua-main);
+    background: var(--aqua-subtle);
+    box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.16);
+}
+
+.custom-select-value.is-placeholder {
+    color: var(--text-secondary);
+    opacity: 0.65;
+}
+
+.custom-select-arrow {
+    display: inline-flex;
+    color: var(--text-secondary);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+
+.custom-select-wrapper.is-open .custom-select-arrow {
+    transform: rotate(180deg);
+    color: var(--aqua-main);
+}
+
+.custom-select-menu {
+    position: absolute;
+    top: calc(100% + 0.45rem);
+    left: 0;
+    right: 0;
+    z-index: 40;
+    list-style: none;
+    margin: 0;
+    padding: 0.4rem;
+    border-radius: 12px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 229, 255, 0.1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px) scale(0.98);
+    transform-origin: top center;
+    transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s ease;
+}
+
+html[data-theme="dark"] .custom-select-menu {
+    background: rgba(12, 18, 32, 0.96);
+}
+
+html[data-theme="light"] .custom-select-menu {
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.14);
+}
+
+.custom-select-wrapper.is-open .custom-select-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.custom-select-option {
+    padding: 0.62rem 0.85rem;
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease, padding-left 0.16s ease;
+}
+
+.custom-select-option:hover {
+    background: var(--aqua-subtle);
+    color: var(--aqua-main);
+    padding-left: 1.05rem;
+}
+
+.custom-select-option.is-selected {
+    background: rgba(0, 229, 255, 0.14);
+    color: var(--aqua-main);
+    font-weight: 600;
+}
+
+@media (max-width: 420px) {
+    .custom-select-trigger {
+        padding: 0.72rem 0.9rem;
+        font-size: 0.92rem;
+    }
+
+    .custom-select-option {
+        padding: 0.58rem 0.75rem;
+        font-size: 0.9rem;
+    }
+}

@@ -1,0 +1,248 @@
+/* =========================================================
+   AUTHENTICATION PAGES (public/css/auth.css)
+   ========================================================= */
+
+/* 1. Lock the page to screen height only when on Login/Signup */
+body:has(.auth-page-wrapper) {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding-top: 0 !important; /* Removes empty navbar space at the top */
+    margin: 0 !important;
+}
+
+/* 2. Page Wrapper: Fills only the space between top of screen and footer */
+.auth-page-wrapper {
+    flex: 1;
+    min-height: 0 !important; /* Overrides global <main> height from other CSS files */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.25rem;
+    margin: 0 !important;
+}
+
+/* Removes extra gap above the footer on Login/Signup */
+body:has(.auth-page-wrapper) footer {
+    margin-top: 0 !important;
+}
+
+/* 3. Liquid Glass Card */
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 1.75rem 2rem; /* Compact padding so Signup fits on screen */
+    border-radius: 18px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.auth-card:focus-within {
+    border-color: rgba(0, 229, 255, 0.35);
+}
+
+/* Keeps form fields compact inside the card */
+.auth-card .listing-form {
+    gap: 0.9rem;
+    margin: 0;
+}
+
+.auth-card .form-group {
+    margin-bottom: 0;
+}
+
+/* 4. Header & Theme-Based Logo Switching */
+.auth-header {
+    text-align: left;
+    margin-bottom: 1.25rem;
+}
+
+.auth-brand-link {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 0.85rem;
+    text-decoration: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.auth-brand-link:hover {
+    transform: translateY(-1px);
+    opacity: 0.9;
+}
+
+.auth-brand-link:active {
+    transform: scale(0.96);
+}
+
+.auth-logo {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Automatic Logo Swapping based on <html data-theme="..."> */
+html[data-theme="dark"] .logo-light {
+    display: none;
+}
+html[data-theme="dark"] .logo-dark {
+    display: block;
+}
+
+html[data-theme="light"] .logo-dark {
+    display: none;
+}
+html[data-theme="light"] .logo-light {
+    display: block;
+}
+
+.auth-title {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 0.25rem 0;
+    letter-spacing: -0.02em;
+}
+
+.auth-subtitle {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* 5. Inputs: Hover & Active Effects */
+.auth-input {
+    width: 100%;
+    padding: 0.65rem 0.95rem;
+    font-size: 0.95rem;
+    border-radius: 10px;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    color: var(--text-primary);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.auth-input:hover:not(:focus) {
+    border-color: rgba(0, 229, 255, 0.4);
+}
+
+.auth-input:focus {
+    outline: none;
+    border-color: var(--aqua-main);
+    box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15);
+}
+
+/* 6. Password Label Row & Show/Hide Button */
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pwd-toggle-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 4px;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.pwd-toggle-btn:hover {
+    color: var(--aqua-main);
+    background: rgba(0, 229, 255, 0.08);
+}
+
+.pwd-toggle-btn:active {
+    transform: scale(0.94);
+}
+
+/* 7. Main Submit Button: Hover & Active States */
+.auth-submit-btn {
+    width: 100%;
+    margin-top: 0.35rem;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 229, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.auth-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 229, 255, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    filter: brightness(1.05);
+}
+
+.auth-submit-btn:active {
+    transform: translateY(1px) scale(0.985);
+    box-shadow: 0 2px 8px rgba(0, 229, 255, 0.2);
+}
+
+/* 8. Bottom Redirect Link */
+.auth-footer {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--glass-border);
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.auth-switch-link {
+    color: var(--aqua-main);
+    font-weight: 600;
+    text-decoration: none;
+    margin-left: 0.35rem;
+    padding: 0.2rem 0.4rem;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.auth-switch-link:hover {
+    background: rgba(0, 229, 255, 0.12);
+    text-decoration: none;
+}
+
+.auth-switch-link:active {
+    transform: scale(0.96);
+    display: inline-block;
+}
+
+/* 9. Mobile Responsiveness */
+@media (max-width: 480px) {
+    .auth-page-wrapper {
+        padding: 1rem;
+    }
+    .auth-card {
+        padding: 1.5rem 1.25rem;
+    }
+}
+
+/* Fix input sizing & alignment inside Login / Signup cards */
+.auth-card,
+.auth-card *,
+.auth-card *::before,
+.auth-card *::after {
+    box-sizing: border-box;
+}
+
+.auth-card .form-group {
+    width: 100%;
+    min-width: 0;
+}
+
+.auth-input {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}

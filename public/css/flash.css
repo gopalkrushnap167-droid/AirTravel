@@ -1,0 +1,146 @@
+/* --- LIQUID GLASS TOAST NOTIFICATIONS (FLASH MESSAGES) --- */
+
+.glass-toast,
+.glass-toast * {
+    box-sizing: border-box;
+}
+
+.glass-toast {
+    position: fixed;
+    top: 90px; /* Sits just below desktop navbar */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1050;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    max-width: min(560px, calc(100vw - 2rem));
+    padding: 0.85rem 1.35rem;
+    border-radius: 50px;
+
+    /* Liquid Glass Effect */
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+
+    /* Entrance animation */
+    animation: slideDownToast 0.5s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+/* Success Theme (Green Glow) */
+.toast-success {
+    border-bottom: 2px solid #10b981;
+    box-shadow: 0 8px 30px rgba(16, 185, 129, 0.15);
+}
+.toast-success .toast-icon {
+    color: #10b981;
+    font-weight: 700;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+/* Error Theme (Red Glow) */
+.toast-error {
+    border-bottom: 2px solid #ef4444;
+    box-shadow: 0 8px 30px rgba(239, 68, 68, 0.15);
+}
+.toast-error .toast-icon {
+    color: #ef4444;
+    font-weight: 700;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+/* Text & Button Styling */
+.toast-msg {
+    flex: 1 1 auto;
+    min-width: 0; /* Allows text to wrap cleanly instead of overflowing */
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    line-height: 1.35;
+    word-break: break-word;
+}
+
+.toast-close {
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0.2rem 0.35rem;
+    margin-left: 0.25rem;
+    border-radius: 50%;
+    transition: color var(--transition), background var(--transition);
+}
+
+.toast-close:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Smooth Slide Animations */
+@keyframes slideDownToast {
+    0% { transform: translate(-50%, -150%); opacity: 0; }
+    100% { transform: translate(-50%, 0); opacity: 1; }
+}
+
+/* Triggered by the JS in flash.ejs when closing */
+.glass-toast.hide {
+    animation: slideUpToast 0.4s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+@keyframes slideUpToast {
+    0% { transform: translate(-50%, 0); opacity: 1; }
+    100% { transform: translate(-50%, -150%); opacity: 0; }
+}
+
+/* Tablet & Small Desktop */
+@media (max-width: 768px) {
+    .glass-toast {
+        width: calc(100vw - 2rem);
+        max-width: 500px;
+        padding: 0.8rem 1.15rem;
+        border-radius: 18px; /* Rounded card shape works better for multi-line messages */
+        justify-content: space-between;
+    }
+
+    .toast-msg {
+        font-size: 0.9rem;
+    }
+}
+
+/* 2-Row Mobile Navbar Breakpoint (matches <= 512px navbar height) */
+@media (max-width: 512px) {
+    .glass-toast {
+        top: 136px; /* Clears the taller 2-row mobile navbar */
+        width: calc(100vw - 1.5rem);
+        padding: 0.72rem 1rem;
+        gap: 10px;
+        border-radius: 16px;
+    }
+
+    .toast-msg {
+        font-size: 0.85rem;
+    }
+}
+
+/* Extra Narrow Screens */
+@media (max-width: 360px) {
+    .glass-toast {
+        width: calc(100vw - 1rem);
+        padding: 0.65rem 0.85rem;
+        gap: 8px;
+    }
+
+    .toast-msg {
+        font-size: 0.82rem;
+    }
+}

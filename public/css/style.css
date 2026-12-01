@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    /* A deep, dark plum/purple base allows the aqua glass to pop */
+    background: linear-gradient(135deg, #0b0914 0%, #161233 100%);
+    color: #f8fafc;
+    margin: 0;
+    padding-top: 80px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Base styling for your listings list to match the dark theme */
+main ul {
+    list-style: none;
+    padding: 0;
+}
+
+main li a {
+    color: #00e5ff;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+main li a:hover {
+    color: #33dbff;
+    text-shadow: 0 0 8px rgba(0, 229, 255, 0.4);
+}
+
+/* --- LIQUID GLASS TOAST NOTIFICATIONS (FLASH MESSAGES) --- */
+
+
+
+/*map*/
+#map { 
+    height : 400px;
+    width : 60vw;
+ }

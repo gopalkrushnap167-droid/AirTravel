@@ -1,0 +1,164 @@
+.glass-footer {
+    width: 100%;
+    margin-top: auto;
+    padding: 1.5rem 2.5rem;
+    box-sizing: border-box;
+    
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+    transition: background var(--transition), border-color var(--transition);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.footer-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.footer-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+.footer-link:hover {
+    color: var(--aqua-main);
+}
+
+.dot {
+    opacity: 0.4;
+    margin: 0 0.2rem;
+}
+
+.footer-right {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    /* Extra right margin on desktop so the floating toggle button never covers the social icons */
+    margin-right: 3.5rem;
+}
+
+.footer-setting-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    padding: 0.45rem 0.85rem;
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.footer-setting-btn:hover {
+    border-color: var(--aqua-main);
+    color: var(--aqua-main);
+    background: var(--aqua-subtle);
+}
+
+.footer-socials {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.social-link {
+    color: var(--text-secondary);
+    display: flex;
+    transition: all var(--transition);
+}
+
+.social-link:hover {
+    color: var(--aqua-main);
+    transform: translateY(-2px);
+}
+
+
+/* --- 6. RESPONSIVE MOBILE VIEW --- */
+@media (max-width: 768px) {
+    .glass-footer {
+        padding: 2rem 1.5rem 6rem 1.5rem; 
+    }
+    
+    .footer-content {
+        flex-direction: column-reverse; /* Moves settings/socials to the top */
+        align-items: flex-start; /* Forces EVERYTHING to left-align */
+        gap: 1.5rem;
+    }
+
+    /* --- TOP SECTION (Settings & Socials) --- */
+    .footer-right {
+        width: 100%;
+        margin-right: 0;
+        flex-direction: row; /* Keeps the Settings buttons side-by-side */
+        flex-wrap: wrap;
+        justify-content: flex-start; /* Left-aligns the buttons */
+        gap: 1.25rem;
+    }
+
+    /* Stripping the button borders on mobile to exactly match your reference */
+    .footer-setting-btn {
+        background: transparent;
+        border: none;
+        padding: 0;
+        font-size: 0.95rem;
+        font-weight: 500;
+    }
+
+    /* Forcing social icons to drop to a new row below the buttons */
+    .footer-socials {
+        width: 100%;
+        justify-content: flex-start; /* Left-aligns socials */
+        margin-top: 0.5rem;
+        gap: 1.25rem;
+    }
+
+    /* --- BOTTOM SECTION (Copyright & Links) --- */
+    .footer-left {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 0.4rem;
+    }
+
+    /* Forcing the Copyright text to take the full width so links drop below it */
+    .copyright {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Hiding ONLY the first dot (right after copyright) so it doesn't show before 'Privacy' */
+    .copyright + .dot {
+        display: none;
+    }
+
+    /* Ensuring the remaining dots between the links stay visible */
+    .dot {
+        display: inline-block;
+        margin: 0 0.2rem;
+    }
+
+    .footer-link {
+        padding: 0;
+    }
+}

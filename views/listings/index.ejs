@@ -1,0 +1,66 @@
+<%- layout("/layouts/boilerplate.ejs") %>
+
+<%- include("../includes/nav.ejs") %>
+
+<% const currentFilter = typeof selectedCategory !== "undefined" ? selectedCategory : "all"; %>
+<% const currentQuery = typeof searchQuery !== "undefined" ? searchQuery : ""; %>
+
+<main class="container">
+    <div class="header-actions">
+        <h3>
+            <% if (currentQuery && currentFilter && currentFilter.toLowerCase() !== "all") { %>
+                "<%= currentQuery %>" in <%= currentFilter %>
+            <% } else if (currentQuery) { %>
+                Results for "<%= currentQuery %>"
+            <% } else if (currentFilter && currentFilter.toLowerCase() !== "all") { %>
+                <%= currentFilter %> Listings
+            <% } else { %>
+                Explore Listings
+            <% } %>
+        </h3>
+
+        <% if (currentQuery || (currentFilter && currentFilter.toLowerCase() !== "all")) { %>
+            <a href="/listings" class="clear-filter-link">Reset Filters</a>
+        <% } %>
+    </div>
+
+    <% if (allListing.length === 0) { %>
+        <div class="empty-listings-state">
+            <p>No matching listings found.</p>
+            <a href="/listings" class="clear-filter-link">Show All Listings</a>
+        </div>
+    <% } else { %>
+        <!-- The new Grid Layout -->
+        <div class="listing-grid">
+            <% for (let list of allListing) { %>
+                <a href="/listings/<%= list._id %>" class="listing-card">
+
+                    <!-- Image Wrapper -->
+                    <div class="card-img-wrapper">
+                        <!-- Added fallback check just in case image object is missing -->
+                        <img src="<%= list.image?.url || 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800' %>"
+                             alt="<%= list.title %>"
+                             class="card-img">
+
+                        <!-- Subtle glass overlay on hover -->
+                        <div class="card-overlay">
+                            <span>View Details</span>
+                        </div>
+                    </div>
+
+                    <!-- Text Body based on your prototype -->
+                    <div class="card-body">
+                        <h4 class="card-title"><%= list.title %></h4>
+                        <p class="card-price">
+                            <!-- formats 1000 to 1,000 for INR -->
+                            <span class="price-amount">₹ <%= list.price.toLocaleString("en-IN") %></span> / night
+                        </p>
+                    </div>
+                </a>
+            <% } %>
+        </div>
+    <% } %>
+</main>
+
+<%- include("../includes/sec_nav.ejs") %>
+<%- include("../includes/footer.ejs") %>

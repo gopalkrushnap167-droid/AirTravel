@@ -1,0 +1,138 @@
+<%- layout("/layouts/boilerplate.ejs") %>
+<%- include("../includes/nav.ejs") %>
+
+<% const categories = ["Home", "Dining", "Services", "Experience", "Swimming Pool"]; %>
+
+<main class="container form-page-container">
+  <div class="glass-form-card">
+    <h3 class="form-title">Edit Listing</h3>
+
+    <form
+      method="POST"
+      action="/listings/<%= listing._id %>?_method=PUT"
+      class="listing-form needs-validation"
+      novalidate
+      enctype="multipart/form-data"
+      data-trace-loader ="Updating listing..."
+    >
+      <!-- 1. Title -->
+      <div class="form-group">
+        <label for="title">Title</label>
+        <input
+          id="title"
+          name="listing[title]"
+          value="<%= listing.title %>"
+          type="text"
+          required
+        />
+        <div class="valid-feedback">Looks good!</div>
+        <div class="invalid-feedback">Please enter a title.</div>
+      </div>
+
+      <!-- 2. Description -->
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          name="listing[description]"
+          rows="4"
+          required
+        ><%= listing.description ? listing.description.trim() : "" %></textarea>
+        <div class="valid-feedback">Looks good!</div>
+        <div class="invalid-feedback">Please provide a description.</div>
+      </div>
+
+      <!-- 3. Category -->
+      <div class="form-group">
+        <label for="category">Category</label>
+        <select id="category" name="listing[category]" class="form-select" required>
+          <option value="" disabled <%= !listing.category ? "selected" : "" %>>Select a category</option>
+          <% categories.forEach((cat) => { %>
+            <option value="<%= cat %>" <%= listing.category === cat ? "selected" : "" %>><%= cat %></option>
+          <% }) %>
+        </select>
+        <div class="valid-feedback">Looks good!</div>
+        <div class="invalid-feedback">Please select a category.</div>
+      </div>
+
+      <!-- 4. Current Image Preview -->
+      <div class="form-group">
+        <label>Current Listing Image</label>
+        <div class="edit-img-preview-box">
+          <img
+            src="<%= originalImageUrl %>"
+            alt="Current listing image"
+            class="edit-preview-img"
+          />
+        </div>
+      </div>
+
+      <!-- 5. File Upload Input -->
+      <div class="form-group">
+        <label for="image">Upload New Image <span class="optional-tag">(Optional)</span></label>
+        <input
+          id="image"
+          name="listing[image]"
+          type="file"
+          accept="image/*"
+          class="file-upload-input"
+        />
+      </div>
+
+      <!-- 6. Price & Country Row -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="price">Price (per night)</label>
+          <div class="input-with-icon">
+            <span class="input-icon">₹</span>
+            <input
+              id="price"
+              name="listing[price]"
+              value="<%= listing.price %>"
+              type="number"
+              min="1"
+              required
+            />
+          </div>
+          <div class="valid-feedback">Looks good!</div>
+          <div class="invalid-feedback">Please enter a valid price.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="country">Country</label>
+          <input
+            id="country"
+            name="listing[country]"
+            value="<%= listing.country %>"
+            type="text"
+            required
+          />
+          <div class="valid-feedback">Looks good!</div>
+          <div class="invalid-feedback">Country is required.</div>
+        </div>
+      </div>
+
+      <!-- 7. Location -->
+      <div class="form-group">
+        <label for="location">Location (City, State)</label>
+        <input
+          id="location"
+          name="listing[location]"
+          value="<%= listing.location %>"
+          type="text"
+          required
+        />
+        <div class="valid-feedback">Looks good!</div>
+        <div class="invalid-feedback">Location is required.</div>
+      </div>
+
+      <button type="submit" class="btn-solid submit-btn">Save Changes</button>
+    </form>
+  </div>
+</main>
+
+<script src="/js/neweditdrop.js"></script>
+
+<%- include("../includes/electric_trace_loader.ejs") %>
+
+<%- include("../includes/footer.ejs") %>

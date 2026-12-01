@@ -1,0 +1,115 @@
+<%- layout("/layouts/boilerplate.ejs") %>
+<%- include("../includes/nav.ejs") %>
+
+<main class="container form-page-container">
+    <div class="glass-form-card">
+        <h3 class="form-title">Add New Listing</h3>
+
+        <form method="POST" action="/listings" class="listing-form needs-validation" novalidate enctype="multipart/form-data" data-trace-loader="Creating listing...">
+
+            <div class="form-group">
+                <label for="title">Title</label>
+                <input
+                    id="title"
+                    name="listing[title]"
+                    placeholder="e.g. Cozy Beachfront Cottage"
+                    type="text"
+                    required
+                />
+                <div class="valid-feedback">Looks good!</div>
+                <div class="invalid-feedback">Please enter a title.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea
+                    id="description"
+                    name="listing[description]"
+                    placeholder="Describe the accommodation and its vibe..."
+                    rows="4"
+                    required
+                ></textarea>
+                <div class="valid-feedback">Looks good!</div>
+                <div class="invalid-feedback">Please provide a description.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="category">Category</label>
+                <select id="category" name="listing[category]" class="form-select" required>
+                    <option value="" disabled selected>Select a category</option>
+                    <option value="Home">Home</option>
+                    <option value="Dining">Dining</option>
+                    <option value="Services">Services</option>
+                    <option value="Experience">Experience</option>
+                    <option value="Swimming Pool">Swimming Pool</option>
+                </select>
+                <div class="valid-feedback">Looks good!</div>
+                <div class="invalid-feedback">Please select a category.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="image">Upload List Image <span class="optional-tag">(Optional)</span></label>
+                <input
+                    id="image"
+                    name="listing[image]"
+                    type="file"
+                    accept="image/*"
+                    class="file-upload-input"
+                />
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="price">Price (per night)</label>
+                    <div class="input-with-icon">
+                        <span class="input-icon">₹</span>
+                        <input
+                            id="price"
+                            name="listing[price]"
+                            placeholder="1500"
+                            type="number"
+                            min="1"
+                            required
+                        />
+                    </div>
+                    <div class="valid-feedback">Looks good!</div>
+                    <div class="invalid-feedback">Please enter a valid price.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="country">Country</label>
+                    <input
+                        id="country"
+                        name="listing[country]"
+                        placeholder="e.g. India"
+                        type="text"
+                        required
+                    />
+                    <div class="valid-feedback">Looks good!</div>
+                    <div class="invalid-feedback">Country is required.</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="location">Location (City, State)</label>
+                <input
+                    id="location"
+                    name="listing[location]"
+                    placeholder="e.g. North Goa"
+                    type="text"
+                    required
+                />
+                <div class="valid-feedback">Looks good!</div>
+                <div class="invalid-feedback">Location is required.</div>
+            </div>
+
+            <button type="submit" class="btn-solid submit-btn">Add Listing</button>
+        </form>
+    </div>
+</main>
+
+<script src="/js/neweditdrop.js"></script>
+
+<%- include("../includes/electric_trace_loader.ejs") %>
+
+<%- include("../includes/footer.ejs") %>

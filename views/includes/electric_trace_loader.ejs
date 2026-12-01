@@ -1,0 +1,158 @@
+<div id="electricTraceOverlay" class="et-overlay" role="status" aria-live="polite" aria-hidden="true">
+    <div class="et-backdrop"></div>
+
+    <div class="et-box">
+        <!-- CP Logo Loader: Electric Trace -->
+        <div class="cp-loader" aria-label="Loading">
+            <svg class="cp-svg" viewBox="0 0 1000 760" xmlns="http://www.w3.org/2000/svg">
+                <path class="cp-path" pathLength="1000"
+                    d="M 583 95 L 390 95 C 215 95, 95 225, 95 390 C 95 555, 215 685, 373 685 L 401 572 C 285 568, 212 490, 212 390 C 212 285, 285 207, 390 207 L 446 207 L 375 434 L 487 434 L 407 732 L 668 318 L 508 318 Z" />
+                <path class="cp-path cp-path-right" pathLength="1000"
+                    d="M 627 95 L 710 95 C 848 95, 948 192, 948 322 C 948 452, 848 548, 710 548 L 620 548 L 620 685 L 495 685 L 651 438 C 775 438, 835 390, 835 322 C 835 254, 775 207, 700 207 L 590 207 Z" />
+            </svg>
+        </div>
+        <p id="etStatusText" class="et-status-text">Saving listing...</p>
+    </div>
+</div>
+
+<style>
+    .et-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 2100;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+    }
+
+    .et-overlay.is-open {
+        display: flex;
+    }
+
+    .et-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(10, 10, 15, 0.75);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+
+    [data-theme="light"] .et-backdrop {
+        background: rgba(240, 249, 255, 0.78);
+    }
+
+    .et-box {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1.5rem 2rem;
+        border-radius: 20px;
+        background: #0a0a0f;
+        border: 1px solid rgba(56, 189, 248, 0.25);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        --et-fill: #ffffff;
+        --et-stroke: #38bdf8;
+        --et-glow: rgba(56, 189, 248, 0.72);
+    }
+
+    [data-theme="light"] .et-box {
+        background: #ffffff;
+        border: 1px solid rgba(2, 132, 199, 0.25);
+        box-shadow: 0 20px 45px rgba(14, 116, 144, 0.16);
+        --et-fill: #0f172a;
+        --et-stroke: #0284c7;
+        --et-glow: rgba(2, 132, 199, 0.45);
+    }
+
+    .et-box .cp-loader {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 150px;
+        background: transparent;
+    }
+
+    .et-box .cp-loader .cp-svg {
+        width: clamp(110px, 24vw, 140px);
+        height: auto;
+        overflow: visible;
+        animation: cpTraceGlow 2.80s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    .et-box .cp-loader .cp-path {
+        fill: var(--et-fill);
+        fill-opacity: 0;
+        stroke: var(--et-stroke);
+        stroke-width: 11;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 1000;
+        stroke-dashoffset: 1000;
+        animation: cpTraceDraw 2.80s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    }
+
+    .et-box .cp-loader .cp-path-right {
+        animation-delay: 0.12s;
+    }
+
+    .et-status-text {
+        margin: 0;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #f8fafc;
+    }
+
+    [data-theme="light"] .et-status-text {
+        color: #0f172a;
+    }
+
+    @keyframes cpTraceDraw {
+        0%   { stroke-dashoffset: 1000; fill-opacity: 0; stroke-opacity: 0.95; }
+        44%  { stroke-dashoffset: 0;    fill-opacity: 0; stroke-opacity: 1; }
+        56%  { stroke-dashoffset: 0;    fill-opacity: 1; stroke-opacity: 1; }
+        76%  { stroke-dashoffset: 0;    fill-opacity: 1; stroke-opacity: 0.15; }
+        90%  { stroke-dashoffset: -1000; fill-opacity: 0; stroke-opacity: 0.85; }
+        100% { stroke-dashoffset: -1000; fill-opacity: 0; stroke-opacity: 0; }
+    }
+
+    @keyframes cpTraceGlow {
+        0%, 40%   { filter: drop-shadow(0 0 4px var(--et-glow)); }
+        55%       { filter: drop-shadow(0 0 22px var(--et-glow)) drop-shadow(0 0 8px var(--et-glow)); }
+        74%       { filter: drop-shadow(0 0 10px var(--et-glow)); }
+        92%, 100% { filter: drop-shadow(0 0 0px transparent); }
+    }
+</style>
+
+<script>
+    (() => {
+        const overlay = document.getElementById("electricTraceOverlay");
+        const statusText = document.getElementById("etStatusText");
+        if (!overlay) return;
+
+        window.openElectricTraceLoader = (text = "Saving listing...") => {
+            if (statusText) statusText.textContent = text;
+            overlay.classList.add("is-open");
+            overlay.setAttribute("aria-hidden", "false");
+        };
+
+        document.querySelectorAll("form[data-trace-loader]").forEach((form) => {
+            form.addEventListener("submit", (e) => {
+                if (form.classList.contains("needs-validation") && !form.checkValidity()) {
+                    return;
+                }
+                if (e.defaultPrevented) return;
+
+                const submitBtn = form.querySelector('button[type="submit"]');
+                if (submitBtn) submitBtn.disabled = true;
+
+                window.openElectricTraceLoader(form.dataset.traceLoader || "Saving listing...");
+            });
+        });
+    })();
+</script>

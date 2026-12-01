@@ -1,0 +1,29 @@
+<% if (success && success.length) { %>
+    <div class="glass-toast toast-success" id="flash-toast">
+        <span class="toast-icon">✓</span>
+        <span class="toast-msg"><%= success %></span>
+        <button class="toast-close" onclick="closeToast()">&times;</button>
+    </div>
+<% } %>
+
+<% if (error && error.length) { %>
+    <div class="glass-toast toast-error" id="flash-toast">
+        <span class="toast-icon">✕</span>
+        <span class="toast-msg"><%= error %></span>
+        <button class="toast-close" onclick="closeToast()">&times;</button>
+    </div>
+<% } %>
+
+<script>
+    function closeToast() {
+        const toast = document.getElementById('flash-toast');
+        if (toast) {
+            toast.classList.add('hide');
+            setTimeout(() => toast.remove(), 400);
+        }
+    }
+    // Auto-close after 4 seconds
+    if (document.getElementById('flash-toast')) {
+        setTimeout(closeToast, 4000);
+    }
+</script>

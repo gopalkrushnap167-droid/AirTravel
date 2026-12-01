@@ -1,0 +1,218 @@
+/* --- Container & Header --- */
+.container {
+    flex: 1;
+    padding: 2rem 5%; /* Responsive padding */
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.header-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.header-actions h3 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.create-btn {
+    border-radius: 8px; /* Slightly squarer button for standard actions */
+    padding: 0.6rem 1.2rem;
+    width: auto;
+    font-weight: 600;
+}
+
+/* --- Responsive Grid --- */
+.listing-grid {
+    display: grid;
+    /* Automatically fits as many 280px columns as possible, then stretches them */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+/* --- Listing Card Base --- */
+.listing-card {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 16px;
+    padding: 12px;
+    transition: all var(--transition);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+/* --- Image Section --- */
+.card-img-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Makes the image a perfect square */
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Prevents image stretching */
+    transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Glass Overlay that appears on hover */
+.card-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity var(--transition);
+}
+
+.card-overlay span {
+    color: #fff;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transform: translateY(10px);
+    transition: transform var(--transition);
+}
+
+/* --- Text Section --- */
+.card-body {
+    padding: 14px 4px 4px 4px;
+}
+
+.card-title {
+    color: var(--text-primary);
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0 0 6px 0;
+    /* Truncates long titles with "..." */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color var(--transition);
+}
+
+.card-price {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.price-amount {
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* --- The Animation Physics (Hover & Active) --- */
+
+/* 1. HOVER STATE: The Float & Glow */
+.listing-card:hover {
+    transform: translateY(-6px); /* Lifts up */
+    border-color: var(--aqua-main);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15), 0 0 12px var(--aqua-subtle);
+}
+
+.listing-card:hover .card-img {
+    transform: scale(1.08); /* Slow zoom in */
+}
+
+.listing-card:hover .card-overlay {
+    opacity: 1; /* Fade in blur */
+}
+
+.listing-card:hover .card-overlay span {
+    transform: translateY(0); /* Slide button up */
+}
+
+.listing-card:hover .card-title {
+    color: var(--aqua-main);
+}
+
+/* 2. ACTIVE STATE: The Click Physics */
+.listing-card:active {
+    /* 
+       Scaling down to 0.96 creates a physical "press" feeling. 
+       Removing the float (-6px to 0) makes it feel like it was pushed into the screen.
+    */
+    transform: scale(0.96) translateY(0);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+    transition: transform 0.1s; /* Fast snap down */
+}
+
+.listing-card:active .card-img {
+    transform: scale(1.03); /* Reduces zoom slightly on press */
+    transition: transform 0.1s; 
+}
+
+@media (max-width: 768px) {
+    .header-actions {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .create-btn {
+        width: 100%; /* Makes the button full width for a solid, app-like feel */
+        justify-content: center;
+    }
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.clear-filter-link {
+    color: var(--aqua-main);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    transition: all 0.2s ease;
+}
+
+.clear-filter-link:hover {
+    background: var(--aqua-subtle);
+    border-color: var(--aqua-main);
+}
+
+.empty-listings-state {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    border-radius: 18px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+}
+
+.empty-listings-state p {
+    margin: 0 0 1rem 0;
+    font-size: 1rem;
+}

@@ -1,0 +1,97 @@
+/* --- REUSABLE FORM VALIDATION (GREEN TICK & RED CROSS) --- */
+
+/* 1. Make room on the right side of required inputs so text doesn't touch the icon */
+.needs-validation input[required],
+.needs-validation textarea[required] {
+    padding-right: 3rem;
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+    background-size: 22px 22px;
+}
+
+/* Keep icon aligned near the top-right for multi-line textareas */
+.needs-validation textarea[required] {
+    background-position: top 0.85rem right 0.9rem;
+}
+
+/* Remove default up/down arrows on number inputs so they don't block the icon */
+.needs-validation input[type="number"]::-webkit-outer-spin-button,
+.needs-validation input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.needs-validation input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+/* 2. VALID STATE: Green Border + Green Circular Tick */
+.needs-validation input.is-valid,
+.needs-validation textarea.is-valid,
+.needs-validation input.is-valid:focus,
+.needs-validation textarea.is-valid:focus {
+    border-color: #10b981;
+    background-color: rgba(16, 185, 129, 0.05);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Ccircle cx='12' cy='12' r='10' fill='rgba(16, 185, 129, 0.15)' stroke='%2310b981' stroke-width='2'/%3E%3Cpath d='M8 12.5l2.8 2.8L16 9' stroke='%2310b981' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* 3. INVALID STATE: Red Border + Red Circular Cross (Exact same spot) */
+.needs-validation input.is-invalid,
+.needs-validation textarea.is-invalid,
+.needs-validation input.is-invalid:focus,
+.needs-validation textarea.is-invalid:focus {
+    border-color: #ef4444;
+    background-color: rgba(239, 68, 68, 0.05);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Ccircle cx='12' cy='12' r='10' fill='rgba(239, 68, 68, 0.15)' stroke='%23ef4444' stroke-width='2'/%3E%3Cpath d='M15 9l-6 6M9 9l6 6' stroke='%23ef4444' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* --- TEXT FEEDBACK DIVS --- */
+
+/* 1. Hide both feedback messages by default */
+.valid-feedback,
+.invalid-feedback {
+    display: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-top: -0.25rem; /* Pulls it slightly closer to the input box */
+    padding-left: 0.25rem;
+    animation: fadeIn 0.3s ease;
+}
+
+/* 2. Styling the text colors */
+.valid-feedback {
+    color: #10b981; /* Green */
+}
+
+.invalid-feedback {
+    color: #ef4444; /* Red */
+}
+
+/* 3. Logic to SHOW Valid Feedback */
+/* If input has .is-valid, show the .valid-feedback div that comes after it */
+.needs-validation input.is-valid ~ .valid-feedback,
+.needs-validation textarea.is-valid ~ .valid-feedback {
+    display: block;
+}
+
+/* 4. Logic to SHOW Invalid Feedback */
+/* If input has .is-invalid, show the .invalid-feedback div that comes after it */
+.needs-validation input.is-invalid ~ .invalid-feedback,
+.needs-validation textarea.is-invalid ~ .invalid-feedback {
+    display: block;
+}
+
+/* 5. Special Fix for the Price Input (Because it is wrapped in .input-with-icon) */
+.needs-validation .input-with-icon:has(input.is-valid) ~ .valid-feedback {
+    display: block;
+}
+.needs-validation .input-with-icon:has(input.is-invalid) ~ .invalid-feedback {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}

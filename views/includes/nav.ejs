@@ -1,0 +1,89 @@
+<% const currentSearch = typeof searchQuery !== "undefined" ? searchQuery : ""; %>
+<% const activeCategoryForSearch = typeof selectedCategory !== "undefined" ? selectedCategory : "all"; %>
+
+<nav class="nav nav-pills navbar-nav glass-nav">
+    <!-- Left: Brand -->
+    <div class="brandname">
+        <!-- Visible in Light Mode -->
+        <img src="/logo.png" alt="AirTravel Logo" class="brand-logo logo-light">
+        <!-- Visible in Dark Mode -->
+        <img src="/logo2.png" alt="AirTravel Logo" class="brand-logo logo-dark">
+
+        AirTravel
+    </div>
+
+    <!-- Center: Links -->
+    <div class="nav-links" id="navLinks">
+        <a class="nav-link" href="/listings">Home</a>
+        <a class="nav-link" href="/listings/new">Add new Listing</a>
+        <a class="nav-link" href="/about">About</a>
+        <% if (!currUser) {%>
+            <a class="nav-link" href="/signup">Sign in</a>
+            <a class="nav-link" href="/login">Login</a>
+        <%}%>
+        <% if (currUser) { %>
+            <a class="nav-link" href="/logout">Logout</a>
+        <%}%>
+    </div>
+
+    <!-- Right: Search & Mobile Menu Button -->
+    <div class="nav-actions">
+        <form class="hstack gap-2 search-form" role="search" action="/listings" method="GET">
+            <input
+                class="form-control"
+                type="search"
+                name="q"
+                value="<%= currentSearch %>"
+                placeholder="Search destinations, titles, places..."
+                aria-label="Search"
+            />
+            <% if (activeCategoryForSearch && activeCategoryForSearch.toLowerCase() !== "all") { %>
+                <input type="hidden" name="category" value="<%= activeCategoryForSearch %>" />
+            <% } %>
+            <button class="btn-solid btn-icon theme-secondary" type="submit" aria-label="Submit search">
+                <svg class="bi" width="14" height="14" viewBox="0 0 16 16" fill="currentColor"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z" />
+                </svg>
+            </button>
+        </form>
+
+        <!-- Hamburger Button -->
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
+    </div>
+</nav>
+
+<script>
+    const menuToggle = document.querySelector('.menu-toggle');
+const navLinks = document.querySelector('.nav-links');
+
+menuToggle?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = navLinks.classList.toggle('show');
+    menuToggle.setAttribute('aria-expanded', isOpen);
+});
+
+// Close smoothly when clicking any dropdown link
+navLinks?.querySelectorAll('.nav-link').forEach((link) => {
+    link.addEventListener('click', () => {
+        navLinks.classList.remove('show');
+        menuToggle?.setAttribute('aria-expanded', 'false');
+    });
+});
+
+// Close smoothly when tapping outside the menu
+document.addEventListener('click', (e) => {
+    if (navLinks?.classList.contains('show') && !navLinks.contains(e.target) && !menuToggle?.contains(e.target)) {
+        navLinks.classList.remove('show');
+        menuToggle?.setAttribute('aria-expanded', 'false');
+    }
+});
+</script>

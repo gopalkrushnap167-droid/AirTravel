@@ -1,0 +1,104 @@
+<%- layout("/layouts/boilerplate.ejs") %>
+
+<main class="auth-page-wrapper">
+    <div class="glass-panel auth-card">
+        
+        <!-- 1. Brand Header & Dynamic Theme Logo -->
+        <div class="auth-header">
+            <a href="/listings" class="auth-brand-link" title="Back to Home">
+                <!-- Light Mode Logo -->
+                <img src="/logo.png" alt="AirTravel Logo" class="auth-logo logo-light">
+                <!-- Dark Mode Logo -->
+                <img src="/logo2.png" alt="AirTravel Logo" class="auth-logo logo-dark">
+            </a>
+            <h1 class="auth-title">Create your account</h1>
+            <p class="auth-subtitle">Start booking and hosting stays on AirTravel</p>
+        </div>
+
+        <!-- 2. Signup Form with Custom Validation -->
+        <form action="/signup" method="POST" class="listing-form needs-validation" novalidate>
+            
+            <!-- Username Field -->
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input 
+                    type="text" 
+                    id="username" 
+                    name="username" 
+                     class="auth-input"
+                    placeholder="e.g. rahul_sharma" 
+                    autocomplete="username"
+                    required 
+                />
+                <div class="valid-feedback">Username available!</div>
+                <div class="invalid-feedback">Please choose a username.</div>
+            </div>
+
+            <!-- Email Field -->
+            <div class="form-group">
+                <label for="email">Email address</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    class="auth-input"
+                    placeholder="name@example.com" 
+                    autocomplete="email"
+                    required 
+                />
+                <div class="valid-feedback">Looks good!</div>
+                <div class="invalid-feedback">Please enter a valid email address.</div>
+            </div>
+
+            <!-- Password Field -->
+            <div class="form-group">
+                <div class="label-row">
+                    <label for="password">Password</label>
+                    <button type="button" class="pwd-toggle-btn" id="togglePwd">Show</button>
+                </div>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    class="auth-input"
+                    placeholder="Minimum 6 characters" 
+                    minlength="6"
+                    autocomplete="new-password"
+                    required 
+                />
+                <div class="valid-feedback">Strong password!</div>
+                <div class="invalid-feedback">Password must be at least 6 characters.</div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn-solid auth-submit-btn">
+                Create Account
+            </button>
+
+        </form>
+
+        <!-- 3. Switch to Login Page -->
+        <div class="auth-footer">
+            <span>Already have an account?</span>
+            <a href="/login" class="auth-switch-link">Log in</a>
+        </div>
+
+    </div>
+</main>
+
+<!-- Keeps your existing footer and its styling -->
+<%- include("../includes/footer.ejs") %>
+
+<!-- Simple script for Show/Hide Password -->
+<script>
+    const toggleBtn = document.getElementById("togglePwd");
+    const pwdInput = document.getElementById("password");
+
+    if (toggleBtn && pwdInput) {
+        toggleBtn.addEventListener("click", () => {
+            const isPwd = pwdInput.getAttribute("type") === "password";
+            pwdInput.setAttribute("type", isPwd ? "text" : "password");
+            toggleBtn.textContent = isPwd ? "Hide" : "Show";
+        });
+    }
+</script>
